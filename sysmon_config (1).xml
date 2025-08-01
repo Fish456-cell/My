@@ -1,0 +1,502 @@
+<Sysmon schemaversion="4.83">
+    <HashAlgorithms>md5,sha256,IMPHASH</HashAlgorithms>
+    <CheckRevocation/>
+    <EventFiltering>
+
+    <!--SYSMON EVENT ID 1: PROCESS CREATION [ProcessCreate]-->
+    <RuleGroup name="process_exec" groupRelation="or">
+        <ProcessCreate onmatch="exclude">
+            <IntegrityLevel condition="is">AppContainer</IntegrityLevel>
+            <CommandLine condition="is">C:\Windows\system32\wermgr.exe -upload</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\SearchIndexer.exe /Embedding</CommandLine>
+            <CommandLine condition="is">C:\windows\system32\wermgr.exe -queuereporting</CommandLine>
+            <CommandLine condition="is">\??\C:\Windows\system32\autochk.exe *</CommandLine>
+            <CommandLine condition="is">C:\Windows\System32\RuntimeBroker.exe -Embedding</CommandLine>
+            <Image condition="is">C:\Windows\System32\TokenBrokerCookies.exe</Image>
+            <Image condition="is">C:\Windows\System32\plasrv.exe</Image>
+            <Image condition="is">C:\Windows\System32\wifitask.exe</Image>
+            <Image condition="is">C:\Windows\system32\CompatTelRunner.exe</Image>
+            <Image condition="is">C:\Windows\system32\PrintIsolationHost.exe</Image>
+            <Image condition="is">C:\Windows\system32\SppExtComObj.Exe</Image>
+            <Image condition="is">C:\Windows\system32\audiodg.exe</Image>
+            <Image condition="is">C:\Windows\system32\conhost.exe</Image>
+            <Image condition="is">C:\Windows\system32\mobsync.exe</Image>
+            <Image condition="is">C:\Windows\system32\musNotification.exe</Image>
+            <Image condition="is">C:\Windows\system32\musNotificationUx.exe</Image>
+            <Image condition="is">C:\Windows\system32\powercfg.exe</Image>
+            <Image condition="is">C:\Windows\system32\sndVol.exe</Image>
+            <Image condition="is">C:\Windows\system32\sppsvc.exe</Image>
+            <ParentCommandLine condition="begin with">%%SystemRoot%%\system32\csrss.exe ObjectDirectory=\Windows</ParentCommandLine>
+            <CommandLine condition="is">C:\WINDOWS\system32\devicecensus.exe UserCxt</CommandLine>
+            <CommandLine condition="is">C:\Windows\System32\usocoreworker.exe -Embedding</CommandLine>
+            <ParentImage condition="is">C:\Windows\system32\SearchIndexer.exe</ParentImage>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k appmodel -s StateRepository</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k appmodel -p -s camsvc</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k appmodel</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k appmodel -p -s tiledatamodelsvc</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k camera -s FrameServer</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k dcomlaunch -s LSM</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k dcomlaunch -s PlugPlay</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k defragsvc</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k devicesflow -s DevicesFlowUserSvc</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k imgsvc</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k localService -s EventSystem</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k localService -s bthserv</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k LocalService -p -s BthAvctpSvc</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k localService -s nsi</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k localService -s w32Time</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k localServiceAndNoImpersonation</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k localServiceAndNoImpersonation -p</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k localServiceNetworkRestricted -s Dhcp</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k localServiceNetworkRestricted -s EventLog</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k localServiceNetworkRestricted -s TimeBrokerSvc</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k localServiceNetworkRestricted -s WFDSConMgrSvc</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k LocalServiceNetworkRestricted -s BTAGService</CommandLine>
+            <CommandLine condition="is">C:\Windows\System32\svchost.exe -k LocalSystemNetworkRestricted -p -s NcbService</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k localServiceAndNoImpersonation -s SensrSvc</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k localServiceAndNoImpersonation -p -s SSDPSRV</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k localSystemNetworkRestricted -p -s WPDBusEnum</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k localSystemNetworkRestricted -p -s fhsvc</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k localSystemNetworkRestricted -s DeviceAssociationService</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k localSystemNetworkRestricted -s NcbService</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k localSystemNetworkRestricted -s SensorService</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k localSystemNetworkRestricted -s TabletInputService</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k localSystemNetworkRestricted -s UmRdpService</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k localSystemNetworkRestricted -s WPDBusEnum</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k localSystemNetworkRestricted -p -s NgcSvc</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k localServiceNetworkRestricted -p -s NgcCtnrSvc</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k localServiceAndNoImpersonation -s SCardSvr</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k localSystemNetworkRestricted -s WdiSystemHost</CommandLine>
+            <CommandLine condition="is">C:\Windows\System32\svchost.exe -k localSystemNetworkRestricted -p -s WdiSystemHost</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k netsvcs -p -s wuauserv</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k localServiceNetworkRestricted</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k localServiceNoNetwork</CommandLine>
+            <CommandLine condition="is">C:\Windows\System32\svchost.exe -k netsvcs -p -s SessionEnv</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k localSystemNetworkRestricted</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k netsvcs -p -s wlidsvc</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k netsvcs -p -s ncaSvc</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k netsvcs -s BDESVC</CommandLine>
+            <CommandLine condition="is">C:\Windows\System32\svchost.exe -k netsvcs -p -s BDESVC</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k netsvcs -p -s BITS</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k netsvcs -s BITS</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k netsvcs -s CertPropSvc</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k netsvcs -s DsmSvc</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k netsvcs -p -s Appinfo</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k netsvcs -s Gpsvc</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k netsvcs -s ProfSvc</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k netsvcs -s SENS</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k netsvcs -s SessionEnv</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k netsvcs -s Themes</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k netsvcs -s Winmgmt</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k netsvcs</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k networkService -p -s DoSvc</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k networkService -s Dnscache</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k networkService -s LanmanWorkstation</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k networkService -s NlaSvc</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k networkService -s TermService</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k networkService</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k networkService -p</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k networkServiceNetworkRestricted</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k rPCSS</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k secsvcs</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k swprv</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k unistackSvcGroup</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k utcsvc</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k wbioSvcGroup</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k werSvcGroup</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k wusvcs -p -s WaaSMedicSvc</CommandLine>
+            <CommandLine condition="is">C:\Windows\System32\svchost.exe -k wsappx -p -s ClipSVC</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k wsappx -p -s AppXSvc</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k wsappx -s ClipSVC</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\svchost.exe -k wsappx</CommandLine>
+            <CommandLine condition="is">C:\Windows\system32\deviceenroller.exe /c /AutoEnrollMDM</CommandLine>
+            <Image condition="is">C:\Windows\Microsoft.NET\Framework\v4.0.30319\ngen.exe</Image>
+            <Image condition="is">C:\WINDOWS\Microsoft.NET\Framework64\v4.0.30319\Ngen.exe</Image>
+            <Image condition="is">C:\Windows\Microsoft.NET\Framework\v4.0.30319\ngentask.exe</Image>
+            <Image condition="is">C:\WINDOWS\Microsoft.NET\Framework64\v4.0.30319\ngentask.exe</Image>
+            <Image condition="is">C:\Windows\Microsoft.NET\Framework64\v4.0.30319\mscorsvw.exe</Image>
+            <Image condition="is">C:\Windows\Microsoft.Net\Framework64\v3.0\WPF\PresentationFontCache.exe</Image>
+            <ParentImage condition="is">C:\Windows\Microsoft.NET\Framework64\v4.0.30319\mscorsvw.exe</ParentImage>
+            <ParentImage condition="is">C:\Windows\Microsoft.NET\Framework64\v4.0.30319\ngentask.exe</ParentImage>
+            <ParentImage condition="is">C:\Windows\Microsoft.NET\Framework\v4.0.30319\mscorsvw.exe</ParentImage>
+            <ParentImage condition="is">C:\Windows\Microsoft.NET\Framework\v4.0.30319\ngentask.exe</ParentImage>
+            <Image condition="begin with">C:\Program Files\SplunkUniversalForwarder\bin\</Image>
+        </ProcessCreate>
+    </RuleGroup>
+
+    <!--SYSMON EVENT ID 2: A PROCESS CHANGED A FILE CREATION TIME [FileCreateTime]-->
+    <RuleGroup name="process_timestomp" groupRelation="or">
+        <FileCreateTime onmatch="exclude">
+            <TargetFilename condition="end with">.tmp</TargetFilename>
+            <TargetFilename condition="end with">.temp</TargetFilename>
+            <TargetFilename condition="end with">.~tmp</TargetFilename>
+        </FileCreateTime>
+    </RuleGroup>
+
+
+    <!--SYSMON EVENT ID 3: NETWORK CONNECTION INITIATED [NetworkConnect]-->
+    <RuleGroup name="network_conn" groupRelation="or">
+        <NetworkConnect onmatch="include">
+        </NetworkConnect>
+    </RuleGroup>
+
+    <!--SYSMON EVENT ID 4: SYSMON STATUS CHANGED [N/A]-->
+
+    <!--SYSMON EVENT ID 5: PROCESS TERMINATED [ProcessTerminate]-->
+    <RuleGroup name="" groupRelation="or">
+        <ProcessTerminate onmatch="include">
+        </ProcessTerminate>
+    </RuleGroup>
+
+    <!--SYSMON EVENT ID 6: DRIVER LOADED INTO KERNEL [DriverLoad]-->
+    <RuleGroup name="driver_load" groupRelation="or">
+        <DriverLoad onmatch="exclude">
+        </DriverLoad>
+    </RuleGroup>
+
+    <!--SYSMON EVENT ID 7: IMAGE LOADED INTO PROCESS [ImageLoad]-->
+    <RuleGroup name="image_load" groupRelation="and">
+        <ImageLoad onmatch="include">
+            <Image condition="begin with">C:\Windows\</Image>
+            <SignatureStatus condition="is not">Valid</SignatureStatus>
+            <Company condition="is not">Microsoft Corporation</Company>
+        </ImageLoad>
+    </RuleGroup>
+
+    <!--SYSMON EVENT ID 8: REMOTE THREAD CREATED [CreateRemoteThread]-->
+    <RuleGroup name="process_inject" groupRelation="or">
+        <CreateRemoteThread onmatch="exclude">
+            <SourceImage condition="is">C:\Windows\system32\wbem\WmiPrvSE.exe</SourceImage>
+            <SourceImage condition="is">C:\Windows\system32\svchost.exe</SourceImage>
+            <SourceImage condition="is">C:\Windows\system32\wininit.exe</SourceImage>
+            <SourceImage condition="is">C:\Windows\system32\csrss.exe</SourceImage>
+            <SourceImage condition="is">C:\Windows\system32\services.exe</SourceImage>
+            <SourceImage condition="is">C:\Windows\system32\winlogon.exe</SourceImage>
+            <SourceImage condition="is">C:\Windows\system32\audiodg.exe</SourceImage>
+            <StartModule condition="is">C:\Windows\system32\kernel32.dll</StartModule>
+        </CreateRemoteThread>
+    </RuleGroup>
+
+    <!--SYSMON EVENT ID 10: INTER-PROCESS ACCESS [ProcessAccess]-->
+    <RuleGroup name="process_dump" groupRelation="or">
+        <ProcessAccess onmatch="include">
+            <CallTrace condition="begin with">UNKNOWN</CallTrace>
+            <Rule groupRelation="and">
+                <CallTrace condition="contains">UNKNOWN</CallTrace>
+                <GrantedAccess condition="contains any">0x1028;0x1FFFFF</GrantedAccess>
+            </Rule>
+            <Rule groupRelation="and">
+                <TargetImage condition="is">C:\Windows\system32\lsass.exe</TargetImage>
+                <GrantedAccess condition="contains any">0x1FFFFF;0x1F1FFF;0x143A;0x1438;0x1010</GrantedAccess>
+            </Rule>
+        </ProcessAccess>
+    </RuleGroup>
+
+    <!--SYSMON EVENT ID 11: FILE CREATED [FileCreate]-->
+    <RuleGroup name="files_startup" groupRelation="or">
+        <FileCreate onmatch="include">
+            <TargetFilename condition="contains">\Start Menu\Programs\Startup\</TargetFilename>
+            <TargetFilename condition="contains">\Start Menu\Programs\Start Menu\</TargetFilename>
+        </FileCreate>
+    </RuleGroup>
+
+    <RuleGroup name="files_tasks" groupRelation="or">
+        <FileCreate onmatch="include">
+            <TargetFilename condition="begin with">C:\Windows\Tasks\</TargetFilename>
+            <TargetFilename condition="begin with">C:\Windows\system32\Tasks\</TargetFilename>
+            <TargetFilename condition="begin with">C:\Windows\SysWOW64\Tasks\</TargetFilename>
+        </FileCreate>
+    </RuleGroup>
+
+    <RuleGroup name="files_downloads" groupRelation="or">
+        <FileCreate onmatch="include">
+            <TargetFilename condition="contains">\Downloads\</TargetFilename>
+        </FileCreate>
+    </RuleGroup>
+
+    <RuleGroup name="files_browserexts" groupRelation="or">
+        <FileCreate onmatch="include">
+            <Rule groupRelation="and">
+                <TargetFilename condition="contains">\Google\Chrome\User Data\</TargetFilename>
+                <TargetFilename condition="contains">\Extensions\</TargetFilename>
+            </Rule>
+            <Rule groupRelation="and">
+                <TargetFilename condition="contains">\Microsoft\Edge\User Data\</TargetFilename>
+                <TargetFilename condition="contains">\Extensions\</TargetFilename>
+            </Rule>
+        </FileCreate>
+    </RuleGroup>
+
+    <RuleGroup name="files_gposcripts" groupRelation="or">
+        <FileCreate onmatch="include">
+            <TargetFilename condition="contains">\GroupPolicy\Machine\Scripts</TargetFilename>
+            <TargetFilename condition="contains">\GroupPolicy\User\Scripts</TargetFilename>
+        </FileCreate>
+    </RuleGroup>
+
+    <RuleGroup name="files_execexts" groupRelation="or">
+        <FileCreate onmatch="include">
+            <TargetFilename condition="end with">.au3</TargetFilename>
+            <TargetFilename condition="end with">.a3x</TargetFilename>
+            <TargetFilename condition="end with">.hta</TargetFilename>
+            <TargetFilename condition="end with">.pif</TargetFilename>
+            <TargetFilename condition="end with">.msp</TargetFilename>
+            <TargetFilename condition="end with">.com</TargetFilename>
+            <TargetFilename condition="end with">.exe</TargetFilename>
+            <TargetFilename condition="end with">.dll</TargetFilename>
+            <TargetFilename condition="end with">.cpl</TargetFilename>
+            <TargetFilename condition="end with">.vbe</TargetFilename>
+            <TargetFilename condition="end with">.vbs</TargetFilename>
+            <TargetFilename condition="end with">.wsf</TargetFilename>
+            <TargetFilename condition="end with">.wsc</TargetFilename>
+            <TargetFilename condition="end with">.wsh</TargetFilename>
+            <TargetFilename condition="end with">.jse</TargetFilename>
+            <TargetFilename condition="end with">.cmd</TargetFilename>
+            <TargetFilename condition="end with">.bat</TargetFilename>
+            <TargetFilename condition="end with">.ps1</TargetFilename>
+            <TargetFilename condition="end with">.scr</TargetFilename>
+        </FileCreate>
+    </RuleGroup>
+
+    <RuleGroup name="files_phishexts" groupRelation="or">
+        <FileCreate onmatch="include">
+            <TargetFilename condition="end with">.lnk</TargetFilename>
+            <TargetFilename condition="end with">.pdf</TargetFilename>
+            <TargetFilename condition="end with">.doc</TargetFilename>
+            <TargetFilename condition="end with">.xls</TargetFilename>
+            <TargetFilename condition="end with">.7z</TargetFilename>
+            <TargetFilename condition="end with">.zip</TargetFilename>
+            <TargetFilename condition="end with">.rar</TargetFilename>
+            <TargetFilename condition="end with">.iso</TargetFilename>
+            <TargetFilename condition="end with">.img</TargetFilename>
+            <TargetFilename condition="end with">.sln</TargetFilename>
+            <TargetFilename condition="end with">.docx</TargetFilename>
+            <TargetFilename condition="end with">.docm</TargetFilename>
+            <TargetFilename condition="end with">.xlsx</TargetFilename>
+            <TargetFilename condition="end with">.xlsm</TargetFilename>
+            <TargetFilename condition="end with">.proj</TargetFilename>
+        </FileCreate>
+    </RuleGroup>
+
+    <RuleGroup name="files_hackexts" groupRelation="or">
+        <FileCreate onmatch="include">
+            <TargetFilename condition="end with">.kirbi</TargetFilename>
+            <TargetFilename condition="end with">.dump</TargetFilename>
+            <TargetFilename condition="end with">.dmp</TargetFilename>
+            <TargetFilename condition="is">sam.save</TargetFilename>
+            <TargetFilename condition="is">ntds.dit</TargetFilename>
+            <TargetFilename condition="is">ntds</TargetFilename>
+            <TargetFilename condition="is">sam</TargetFilename>
+        </FileCreate>
+    </RuleGroup>
+
+    <!--SYSMON EVENT ID 12-14: REGISTRY MODIFICATION [RegistryEvent]-->
+    <RuleGroup name="registry_autorun" groupRelation="or">
+        <RegistryEvent onmatch="include">
+            <TargetObject condition="contains">\UserInitMprLogonScript</TargetObject>
+            <TargetObject condition="contains">\CurrentVersion\Run</TargetObject>
+            <TargetObject condition="contains">\CurrentVersion\RunOnce</TargetObject>
+            <TargetObject condition="contains">\CurrentVersion\RunOnceEx</TargetObject>
+            <TargetObject condition="contains">\CurrentVersion\RunServices</TargetObject>
+            <TargetObject condition="contains">\CurrentVersion\RunServicesOnce</TargetObject>
+            <TargetObject condition="contains">\Active Setup\Installed Components</TargetObject>
+            <TargetObject condition="contains">\Windows CE Services\AutoStartOn</TargetObject>
+            <TargetObject condition="contains">\Policies\Explorer\Run</TargetObject>
+            <TargetObject condition="contains">\Policies\System\Shell</TargetObject>
+        </RegistryEvent>
+    </RuleGroup>
+
+    <RuleGroup name="registry_services" groupRelation="or">
+        <RegistryEvent onmatch="include">
+            <TargetObject condition="end with">\ServiceDll</TargetObject>
+            <TargetObject condition="end with">\ServiceManifest</TargetObject>
+            <TargetObject condition="end with">\ImagePath</TargetObject>
+            <TargetObject condition="end with">\Start</TargetObject>
+        </RegistryEvent>
+    </RuleGroup>
+
+    <RuleGroup name="registry_scripts" groupRelation="or">
+        <RegistryEvent onmatch="include">
+            <TargetObject condition="contains">\Group Policy\Scripts</TargetObject>
+            <TargetObject condition="contains">\System\Scripts\Logon</TargetObject>
+            <TargetObject condition="contains">\System\Scripts\Logoff</TargetObject>
+        </RegistryEvent>
+    </RuleGroup>
+
+    <RuleGroup name="registry_boot" groupRelation="or">
+        <RegistryEvent onmatch="include">
+            <TargetObject condition="contains">\AlternateShell</TargetObject>
+            <TargetObject condition="contains">\Winlogon\AppSetup</TargetObject>
+            <TargetObject condition="contains">\Winlogon\Shell</TargetObject>
+            <TargetObject condition="contains">\Winlogon\Taskman</TargetObject>
+            <TargetObject condition="contains">\Winlogon\Userinit</TargetObject>
+            <TargetObject condition="contains">\Winlogon\VmApplet</TargetObject>
+            <TargetObject condition="contains">\Winlogon\IconServiceLib</TargetObject>
+            <TargetObject condition="contains">\CurrentVersion\Windows\Load</TargetObject>
+            <TargetObject condition="contains">\CurrentVersion\Windows\Run</TargetObject>
+            <TargetObject condition="contains">\CurrentVersion\Winlogon\Shell</TargetObject>
+            <TargetObject condition="contains">\CurrentVersion\Winlogon\System</TargetObject>
+            <TargetObject condition="contains">\IniFileMapping\system.ini\boot</TargetObject>
+            <TargetObject condition="contains">\Session Manager\BootExecute</TargetObject>
+            <TargetObject condition="contains">\Session Manager\SetupExecute</TargetObject>
+            <TargetObject condition="contains">\Session Manager\Execute</TargetObject>
+            <TargetObject condition="contains">\Session Manager\S0InitialCommand</TargetObject>
+            <TargetObject condition="contains">\BootVerificationProgram\ImagePath</TargetObject>
+        </RegistryEvent>
+    </RuleGroup>
+
+    <RuleGroup name="registry_uncommon" groupRelation="or">
+        <RegistryEvent onmatch="include">
+            <TargetObject condition="contains">\ShellEx\</TargetObject>
+            <TargetObject condition="contains">\Shellex\</TargetObject>
+            <TargetObject condition="contains">\Windows\Appinit_Dlls</TargetObject>
+            <TargetObject condition="contains">\Session Manager\KnownDLLs</TargetObject>
+            <TargetObject condition="contains">\Session Manager\AppCertDlls</TargetObject>
+            <TargetObject condition="contains">\Inprocserver32</TargetObject>
+            <TargetObject condition="contains">\Classes\Protocols\Filter</TargetObject>
+            <TargetObject condition="contains">\Classes\Protocols\Handler</TargetObject>
+            <TargetObject condition="contains">\Ctf\LangBarAddin</TargetObject>
+            <TargetObject condition="contains">\Explorer\Shell</TargetObject>
+            <TargetObject condition="contains">\ShellServiceObjectDelayLoad</TargetObject>
+            <TargetObject condition="contains">\Desktop\Scrnsave.exe</TargetObject>
+            <TargetObject condition="contains">\WinSock2\Parameters</TargetObject>
+            <TargetObject condition="contains">\Microsoft\NetSh</TargetObject>
+            <TargetObject condition="contains">\Control\Print\Monitors</TargetObject>
+        </RegistryEvent>
+    </RuleGroup>
+
+    <RuleGroup name="registry_rdp" groupRelation="or">
+        <RegistryEvent onmatch="include">
+            <TargetObject condition="contains">\WinStations\RDP-Tcp\InitialProgram</TargetObject>
+            <TargetObject condition="end with">\WinStations\RDP-Tcp\PortNumber</TargetObject>
+            <TargetObject condition="end with">\fSingleSessionPerUser</TargetObject>
+            <TargetObject condition="end with">\fDenyTSConnections</TargetObject>
+            <TargetObject condition="end with">\LastLoggedOnUser</TargetObject>
+            <TargetObject condition="contains">\Wds\rdpwd\StartupPrograms</TargetObject>
+            <TargetObject condition="end with">\Services\PortProxy\v4tov4</TargetObject>
+        </RegistryEvent>
+    </RuleGroup>
+
+    <RuleGroup name="registry_sensitive" groupRelation="or">
+        <RegistryEvent onmatch="include">
+            <TargetObject condition="contains">\Windows NT\CurrentVersion\AeDebug</TargetObject>
+            <TargetObject condition="contains">\CurrentVersion\Font Drivers</TargetObject>
+            <TargetObject condition="contains">\CurrentVersion\Drivers32</TargetObject>
+            <TargetObject condition="contains">\Software\Classes\Filter</TargetObject>
+            <TargetObject condition="contains">\Winlogon\GPExtensions</TargetObject>
+            <TargetObject condition="contains">\Explorer\User Shell Folders</TargetObject>
+            <TargetObject condition="contains">\Explorer\Shell Folders</TargetObject>
+        </RegistryEvent>
+    </RuleGroup>
+
+    <RuleGroup name="registry_providers" groupRelation="or">
+        <RegistryEvent onmatch="include">
+            <TargetObject condition="contains">\Control\Lsa\Security Packages</TargetObject>
+            <TargetObject condition="contains">\Control\Lsa\OSConfig\</TargetObject>
+            <TargetObject condition="contains">\Control\NetworkProvider</TargetObject>
+            <TargetObject condition="contains">\Authentication\Credential Provider</TargetObject>
+            <TargetObject condition="contains">\Authentication\PLAP Providers</TargetObject>
+            <TargetObject condition="contains">\Control\SecurityProviders\WDigest</TargetObject>
+            <TargetObject condition="contains">\Control\SecurityProviders\SCHANNEL\Protocols\</TargetObject>
+        </RegistryEvent>
+    </RuleGroup>
+
+    <RuleGroup name="resitry_hijack" groupRelation="or">
+        <RegistryEvent onmatch="include">
+            <TargetObject condition="contains">\Exefile\Shell\Open\Command\(Default)</TargetObject>
+            <TargetObject condition="contains">\Htmlfile\Shell\Open\Command\(Default)</TargetObject>
+            <TargetObject condition="contains">\CurrentVersion\Image File Execution Options</TargetObject>
+            <TargetObject condition="contains">\CurrentVersion\SilentProcessExit</TargetObject>
+            <TargetObject condition="contains">\Command Processor\Autorun</TargetObject>
+            <TargetObject condition="contains">\Classes\.exe</TargetObject>
+            <TargetObject condition="contains">\Classes\.bat</TargetObject>
+            <TargetObject condition="contains">\Classes\.cmd</TargetObject>
+        </RegistryEvent>
+    </RuleGroup>
+
+    <RuleGroup name="registry_shim" groupRelation="or">
+        <RegistryEvent onmatch="include">
+            <TargetObject condition="contains">\appcompatflags\custom</TargetObject>
+            <TargetObject condition="contains">\appcompatflags\installedsdb</TargetObject>
+        </RegistryEvent>
+    </RuleGroup>
+
+    <RuleGroup name="registry_evasion" groupRelation="or">
+        <RegistryEvent onmatch="include">
+            <TargetObject condition="contains">\DisableAntiSpyware</TargetObject>
+            <TargetObject condition="contains">\DisableAntiVirus</TargetObject>
+            <TargetObject condition="contains">\SpynetReporting</TargetObject>
+            <TargetObject condition="contains">\DisableRealtimeMonitoring</TargetObject>
+            <TargetObject condition="contains">\SubmitSamplesConsent</TargetObject>
+            <TargetObject condition="contains">\Windows Defender\Exclusions\</TargetObject>
+            <TargetObject condition="contains">\Policies\System\EnableLUA</TargetObject>
+            <TargetObject condition="contains">\Policies\System\LocalAccountTokenFilterPolicy</TargetObject>
+            <TargetObject condition="contains">\Software\Microsoft\Security Center\</TargetObject>
+            <TargetObject condition="contains">\Policies\Explorer\HideSCAHealth</TargetObject>
+        </RegistryEvent>
+    </RuleGroup>
+
+    <!--SYSMON EVENT ID 15: ALTERNATE DATA STREAM CREATED [FileCreateStreamHash]-->
+    <RuleGroup name="ads_creation" groupRelation="or">
+        <FileCreateStreamHash onmatch="exclude">
+        </FileCreateStreamHash>
+    </RuleGroup>
+
+    <!--SYSMON EVENT ID 16: SYSMON CONFIGURATION CHANGED [N/A]-->
+
+    <!--SYSMON EVENT ID 17-18: PIPE EVENT [PipeEvent]-->
+    <RuleGroup name="pipe_creation" groupRelation="or">
+        <PipeEvent onmatch="include">
+            <PipeName condition="contains any">\isapi_http;\isapi_dg;\isapi_dg2;\sdlrpc</PipeName>
+            <PipeName condition="contains any">\gruntsvc;\bizkaz;\svcctl;\Posh;\csexecsvc</PipeName>
+            <PipeName condition="contains any">\atctl;\userpipe;\iehelper;\sdlrpc;\comnap</PipeName>
+            <PipeName condition="contains any">\lsadump;\cachedump;\wceservicepipe</PipeName>
+            <PipeName condition="contains any">\ahexec;\winsession;\lsassw;\rpchlp_3</PipeName>
+            <PipeName condition="contains any">paexec;remcom;csexec</PipeName>
+            <PipeName condition="contains all">MSSE-;-server</PipeName>
+            <PipeName condition="begin with">\postex_</PipeName>
+            <PipeName condition="begin with">\postex_ssh_</PipeName>
+            <PipeName condition="begin with">\status_</PipeName>
+            <PipeName condition="begin with">\msagent_</PipeName>
+            <PipeName condition="begin with">\samr_</PipeName>
+            <PipeName condition="begin with">\netlogon_</PipeName>
+            <PipeName condition="begin with">\srvsvc_</PipeName>
+            <PipeName condition="begin with">\lsarpc_</PipeName>
+            <PipeName condition="begin with">\wkssvc_</PipeName>
+            <PipeName condition="begin with">\demon_pipe</PipeName>
+            <PipeName condition="begin with">\interprocess_</PipeName>
+        </PipeEvent>
+    </RuleGroup>
+
+    <!--SYSMON EVENT ID 19-21: WMI EVENT MONITORING [WmiEvent]-->
+    <RuleGroup name="wmi_creation" groupRelation="or">
+        <WmiEvent onmatch="exclude">
+        </WmiEvent>
+    </RuleGroup>
+
+    <!--SYSMON EVENT ID 22: DNS QUERY [DnsQuery ]-->
+    <RuleGroup name="network_dns" groupRelation="or">
+        <DnsQuery onmatch="include">
+        </DnsQuery >
+    </RuleGroup>
+
+    <!--SYSMON EVENT ID 23: FILE DELETED [FileDelete]-->
+    <RuleGroup name="" groupRelation="or">
+        <FileDelete onmatch="include">
+        </FileDelete>
+    </RuleGroup>
+
+    <!--SYSMON EVENT ID 24: NEW CLIPBOARD CONTENT [ClipboardChange]-->
+    <RuleGroup name="" groupRelation="or">
+        <ClipboardChange onmatch="include">
+        </ClipboardChange>
+    </RuleGroup>
+
+    <!--SYSMON EVENT ID 25: PROCESS IMAGE CHANGE [ProcessTampering]-->
+    <RuleGroup name="process_hollow" groupRelation="or">
+        <ProcessTampering onmatch="exclude">
+        </ProcessTampering>
+    </RuleGroup>
+
+    </EventFiltering>
+</Sysmon>
